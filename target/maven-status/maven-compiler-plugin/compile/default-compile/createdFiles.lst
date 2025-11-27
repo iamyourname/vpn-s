@@ -1,0 +1,5 @@
+com/example/vpn/VpnServiceApplication.class
+com/example/vpn/controller/VpnController.class
+com/example/vpn/service/VpnManager.class
+com/example/vpn/model/VpnRequest.class
+com/example/vpn/model/VpnConnection.class
