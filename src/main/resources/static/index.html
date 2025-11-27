@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VPN Service — Web UI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>VPN Service</h1>
+    <div class="apikey">
+      <label for="apiKey">API Key:</label>
+      <input id="apiKey" type="password" placeholder="Enter API key" />
+      <button id="saveKey">Save</button>
+      <button id="clearKey">Clear</button>
+      <span id="keyStatus"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <h2>Create Connection</h2>
+      <form id="connectForm">
+        <label for="name">Name</label>
+        <input id="name" name="name" required />
+
+        <label for="username">Username (optional)</label>
+        <input id="username" name="username" />
+
+        <label for="password">Password (optional)</label>
+        <input id="password" name="password" type="password" />
+
+        <label for="extraArgs">Extra args (optional)</label>
+        <input id="extraArgs" name="extraArgs" placeholder="e.g. --route-nopull" />
+
+        <label for="config">OpenVPN config (.ovpn)</label>
+        <textarea id="config" name="config" rows="12" required placeholder="Paste full .ovpn content here"></textarea>
+
+        <div class="actions">
+          <button type="submit">Connect</button>
+          <button type="button" id="resetForm">Reset</button>
+        </div>
+      </form>
+
+      <div id="connectResult" class="result"></div>
+    </section>
+
+    <section class="right">
+      <h2>Active Connections</h2>
+      <div class="controls">
+        <button id="refreshList">Refresh</button>
+      </div>
+      <div id="listResult" class="result">
+        <table id="connectionsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Started</th>
+              <th>PID</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Connection Details</h3>
+      <pre id="details" class="result">Select a connection to see details</pre>
+    </section>
+  </main>
+
+  <footer>
+    <small>This UI performs requests to the server endpoints and sends the saved API key in X-API-KEY header. The key is stored in your browser only (localStorage).</small>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
